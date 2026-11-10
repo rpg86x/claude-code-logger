@@ -24,7 +24,7 @@ Claude Code Logger is a small local dashboard for Windows. It reads the transcri
 - **Week, month or quarter overview** with total prompts, active time and active days
 - **Its own archive**: Claude Code deletes old transcripts after a while, but the logger keeps everything it has ever seen
 - **Language switcher**: Dutch and English, plus an optional third language of your choice (Deutsch, Français or Español)
-- Refreshes every 15 seconds, with light and dark themes
+- Refreshes every 15 seconds, with a dark theme on a black background
 
 ## Install
 

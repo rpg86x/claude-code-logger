@@ -5,13 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Claude Code Logger</title>
 <style>
-  :root {
-    --bg: #f6f5f1; --card: #ffffff; --ink: #1f1e1b; --muted: #6f6c64; --line: #e4e1d8;
-    --accent: #c96442; --accent-soft: #f3ddd3; --active: #5b8a72; --active-soft: #d9e8df;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root { --bg: #1a1917; --card: #24231f; --ink: #ecebe6; --muted: #9c998f; --line: #36342e;
-      --accent: #e07b55; --accent-soft: #4a2e24; --active: #7fb497; --active-soft: #2a3b31; }
+  /* Altijd donker, met zwarte achtergrond */
+  :root { color-scheme: dark;
+    --bg: #000000; --card: #111111; --ink: #ecebe6; --muted: #9c998f; --line: #2a2a2a;
+    --accent: #e07b55; --accent-soft: #4a2e24; --active: #7fb497; --active-soft: #2a3b31;
   }
   * { box-sizing: border-box; }
   body { margin: 0; background: var(--bg); color: var(--ink);

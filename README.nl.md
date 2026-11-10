@@ -25,7 +25,7 @@ Claude Code Logger is een klein lokaal dashboard voor Windows. Het leest de gesp
 - **Overzicht per week, maand of kwartaal**, met je totale prompts, actieve tijd en actieve dagen
 - **Eigen archief**: Claude Code wist oude gesprekken na verloop van tijd, maar de logger bewaart alles wat hij ooit heeft gezien
 - **Taalschakelaar**: Nederlands en Engels, plus een optionele derde taal naar keuze (Deutsch, Français of Español)
-- Ververst automatisch elke 15 seconden en heeft een licht en donker thema
+- Ververst automatisch elke 15 seconden en heeft een donker thema met zwarte achtergrond
 
 ## Installeren
 
