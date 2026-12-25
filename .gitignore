@@ -1,3 +1,4 @@
 # Persoonlijk archief met prompts — nooit publiceren
 data/
 *.tmp
+.test-home/

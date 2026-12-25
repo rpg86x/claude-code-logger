@@ -6,13 +6,15 @@ const path = require("path");
 const os = require("os");
 
 const PORT = Number(process.env.PORT) || 4317;
-const PROJECTS_DIR = path.join(os.homedir(), ".claude", "projects");
+const PROJECTS_DIR = path.join(process.env.CLAUDE_CONFIG_DIR || path.join(os.homedir(), ".claude"), "projects");
 const cache = new Map(); // bestand -> { mtimeMs, size, parsed }
 
 // Eigen archief: Claude Code wist transcripts na verloop van tijd,
 // dus alles wat we ooit gezien hebben bewaren we hier zelf. Het archief staat
 // naast de versiemappen (D:\Claude Code Logger\data), zodat elke versie het deelt.
-const ARCHIVE_FILE = path.join(__dirname, "..", "data", "archive.json");
+const ARCHIVE_FILE = process.platform === "darwin"
+  ? path.join(os.homedir(), "Library", "Application Support", "Claude Code Logger", "archive.json")
+  : path.join(__dirname, "..", "data", "archive.json");
 const archive = loadArchive();
 
 function loadArchive() {
@@ -25,7 +27,7 @@ function loadArchive() {
 }
 
 function saveArchive() {
-  fs.mkdirSync(path.dirname(ARCHIVE_FILE), { recursive: true });
+  fs.mkdirSync(path.dirname(ARCHIVE_FILE), { recursive: true, mode: 0o700 });
   const body = JSON.stringify({
     version: 1,
     saved: new Date().toISOString(),
@@ -33,7 +35,7 @@ function saveArchive() {
     activity: [...archive.activity].sort((a, b) => a - b),
   });
   const tmp = ARCHIVE_FILE + ".tmp";
-  fs.writeFileSync(tmp, body);
+  fs.writeFileSync(tmp, body, { mode: 0o600 });
   fs.renameSync(tmp, ARCHIVE_FILE);
 }
 
@@ -159,16 +161,19 @@ const server = http.createServer((req, res) => {
 
 const url = `http://localhost:${PORT}`;
 function openBrowser() {
-  if (!process.argv.includes("--no-open")) require("child_process").exec(`start "" "${url}"`);
+  if (process.argv.includes("--no-open")) return;
+  if (process.platform === "darwin") require("child_process").execFile("/usr/bin/open", [url]);
+  else require("child_process").exec(`start "" "${url}"`);
 }
 
 // Draait de logger al? Open dan alleen het dashboard opnieuw.
 server.on("error", e => {
-  if (e.code === "EADDRINUSE") { openBrowser(); setTimeout(() => process.exit(0), 1500); }
+  if (e.code === "EADDRINUSE" && process.platform !== "darwin") { openBrowser(); setTimeout(() => process.exit(0), 1500); }
   else throw e;
 });
 
 server.listen(PORT, "127.0.0.1", () => {
+  if (process.argv.includes("--ready")) console.log("READY");
   console.log(`Claude Code Logger draait op ${url}`);
   console.log(`Leest transcripts uit ${PROJECTS_DIR}`);
   openBrowser();

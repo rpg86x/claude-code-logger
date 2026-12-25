@@ -13,7 +13,7 @@
 
 <sub>Screenshot met verzonnen demodata.</sub>
 
-Claude Code Logger is een klein lokaal dashboard voor Windows. Het leest de gesprekken die Claude Code al op je pc bewaart (`%USERPROFILE%\.claude\projects`) en laat zien wanneer je actief was. Er gaat niets naar het internet: alle data blijft op je eigen pc.
+Claude Code Logger is een klein lokaal dashboard voor Windows en macOS. Het leest de gesprekken die Claude Code al op je computer bewaart (Windows `%USERPROFILE%\.claude\projects`, macOS `~/.claude/projects`) en laat zien wanneer je actief was. Er gaat niets naar het internet: alle data blijft op je eigen computer.
 
 
 ## Wat je ziet
@@ -30,6 +30,14 @@ Claude Code Logger is een klein lokaal dashboard voor Windows. Het leest de gesp
 ## Installeren
 
 Je hebt alleen [Node.js](https://nodejs.org) nodig, versie 18 of nieuwer. Er zijn geen extra pakketten nodig.
+
+### macOS
+
+Download de ZIP en pak hem uit. Installeer de Xcode Command Line Tools met `xcode-select --install` als je nog geen Swift-compiler hebt. Open Terminal in de uitgepakte map en voer `bash install-mac.command` uit. Open daarna `~/Applications/Claude Code Logger.app`. Via het grafiekje in de menubalk open je het dashboard of de demo en sluit je de server af.
+
+De app gebruikt de Node-installatie van het moment van installeren. Sluit de app af en voer het installatieprogramma opnieuw uit als Node verhuist. Zonder Claude Code-gesprekken is het dashboard leeg. Het archief met je prompts staat in `~/Library/Application Support/Claude Code Logger/archive.json`. Deel dit bestand niet.
+
+### Windows
 
 1. Download deze repository via **Code → Download ZIP** en pak hem uit.
 2. Dubbelklik op `launch.vbs` om de app te starten zonder consolevenster. Wil je het consolevenster wel zien, gebruik dan `start.bat`.
@@ -51,7 +59,7 @@ Wil je de app laten zien zonder je eigen prompts te tonen? Open dan <http://loca
 
 - `server.js` is een kleine Node-server die alleen bereikbaar is op `127.0.0.1`. Hij leest de `.jsonl`-gesprekken van Claude Code en telt alleen berichten die je zelf hebt getypt. Systeemmeldingen, toolresultaten en commando's tellen niet mee. Prompts uit geforkte sessies tellen maar één keer.
 - De **actieve tijd** bestaat uit alle momenten waarop jij of Claude iets deed. Een pauze van meer dan 10 minuten begint een nieuwe periode.
-- Het **archief** staat in de map `data` naast de app-map, in `../data/archive.json`. Daarin staan ook de teksten van je prompts. Deel die map dus niet.
+- Op Windows staat het **archief** in de map `data` naast de app-map, in `../data/archive.json`. Daarin staan ook de teksten van je prompts. Deel die map dus niet.
 
 ## Steun de Logger
 

@@ -13,7 +13,7 @@
 
 <sub>Screenshot with made-up demo data.</sub>
 
-Claude Code Logger is a small local dashboard for Windows. It reads the transcripts Claude Code already keeps on your machine (`%USERPROFILE%\.claude\projects`) and shows when you were active. Nothing goes to the internet: all data stays on your own computer.
+Claude Code Logger is a small local dashboard for Windows and macOS. It reads the transcripts Claude Code already keeps on your machine (Windows `%USERPROFILE%\.claude\projects`, macOS `~/.claude/projects`) and shows when you were active. Nothing goes to the internet: all data stays on your own computer.
 
 ## What you get
 
@@ -29,6 +29,14 @@ Claude Code Logger is a small local dashboard for Windows. It reads the transcri
 ## Install
 
 All you need is [Node.js](https://nodejs.org) 18 or newer. There are no packages to install.
+
+### macOS
+
+Download and extract the ZIP. If you don't have a Swift compiler, install the Xcode Command Line Tools with `xcode-select --install`. In Terminal, run `bash install-mac.command` from the extracted folder. Open `~/Applications/Claude Code Logger.app`. Use the chart icon in the menu bar to open the dashboard, view the demo or quit the server.
+
+The app uses the Node executable found during installation. Quit and reinstall if Node moves. Without Claude Code transcripts the dashboard will be empty. Your private prompt archive is stored at `~/Library/Application Support/Claude Code Logger/archive.json`. Do not share it.
+
+### Windows
 
 1. Download this repository via **Code → Download ZIP** and unzip it.
 2. Double-click `launch.vbs` to start the app without a console window. If you want to see the console, use `start.bat` instead.
@@ -50,7 +58,7 @@ Want to show the app without revealing your own prompts? Open <http://localhost:
 
 - `server.js` is a small Node server that only listens on `127.0.0.1`. It reads Claude Code's `.jsonl` transcripts and only counts messages you typed yourself. System messages, tool results and commands are skipped, and prompts from forked sessions are counted once.
 - **Active time** is built from every moment you or Claude did something. A gap of more than 10 minutes starts a new block.
-- The **archive** lives in a `data` folder next to the app folder (`../data/archive.json`). It contains the text of your prompts, so don't share that folder.
+- On Windows the **archive** lives in a `data` folder next to the app folder (`../data/archive.json`). It contains the text of your prompts, so don't share that folder.
 - Translations live in `i18n.js`. Adding a language means adding one block there.
 
 ## Support the Logger
